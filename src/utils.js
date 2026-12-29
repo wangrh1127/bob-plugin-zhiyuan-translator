@@ -5,7 +5,9 @@ const langMap = new Map(config.supportedLanguages);
 const langMapReverse = new Map(config.supportedLanguages.map(([standardLang, lang]) => [lang, standardLang]));
 
 function getDirectiveResult(text) {
+    if (!text.startsWith("#")) return;
     const configValue = readFile();
+    const mode = configValue.mode || $option.mode || "translate";
 
     let message;
 
@@ -13,11 +15,11 @@ function getDirectiveResult(text) {
         case "#mode":
         case "#Mode":
         case "#模式":
-            if (configValue.mode === "conversation") {
+            if (mode === "conversation") {
                 return "当前处于对话模式，有什么可以帮助你的呢？";
-            } else if (configValue.mode === "polishing") {
+            } else if (mode === "polishing") {
                 return "当前处于文字润色模式，有什么可以帮助你的呢？";
-            } else if (configValue.mode === "custom_prompt") {
+            } else if (mode === "custom_prompt") {
                 return "当前处于自定义prompt模式，有什么可以帮助你的呢？";
             } else {
                 return "当前处于翻译模式，我支持很多种语言翻译哦~";
@@ -26,13 +28,13 @@ function getDirectiveResult(text) {
         case "#switch":
         case "#Switch":
         case "#切换":
-            if (configValue.mode === "conversation") {
+            if (mode === "conversation") {
                 configValue.mode = "translate";
                 message = "已切换到翻译模式！";
-            } else if (configValue.mode === "translate") {
+            } else if (mode === "translate") {
                 configValue.mode = "polishing";
                 message = "已切换到润色文字模式！";
-            } else if (configValue.mode === "polishing") {
+            } else if (mode === "polishing") {
                 configValue.mode = "custom_prompt";
                 message = "已切换到自定义prompt模式！";
             } else {
@@ -51,7 +53,9 @@ function getDirectiveResult(text) {
         case "#reset":
         case "#Reset":
             deleteAllFile();
-            return "已重置所有设置，你可以继续聊天。";
+            return "已清除对话记录，并恢复 Bob 中选择的模式。";
+        default:
+            return;
     }
 
     writeFile({

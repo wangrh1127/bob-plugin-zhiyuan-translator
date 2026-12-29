@@ -1,12 +1,11 @@
 {
   "identifier": "com.sjtu.zhiyuan-translator",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "category": "translate",
   "name": "致远一号翻译",
   "summary": "调用 SJTU 致远一号 API 进行翻译、润色和对话。",
-  "icon": "icon.png",
   "author": "BigYellow <wangrh1127@sjtu.edu.cn>",
-  "homepage": "",
+  "homepage": "https://github.com/wangrh1127/bob-plugin-zhiyuan-translator",
   "minBobVersion": "0.5.0",
   "options": [
     {
@@ -34,7 +33,7 @@
       "type": "text",
       "defaultValue": "",
       "title": "API Key",
-      "desc": "在交我办APP中申请的致远一号 API 密钥",
+      "desc": "在交我办申请，填入密钥本身，无需 Bearer 前缀",
       "textConfig": { "type": "secure" }
     },
     {
@@ -43,23 +42,32 @@
       "title": "模型",
       "defaultValue": "deepseek-chat",
       "menuValues": [
-        { "title": "DeepSeek-Chat (通用推荐)", "value": "deepseek-chat" },
-        { "title": "DeepSeek-V3.2", "value": "deepseek-v3.2" },
-        { "title": "DeepSeek-Reasoner (推理)", "value": "deepseek-reasoner" },
-        { "title": "GLM-5", "value": "glm-5" },
-        { "title": "MiniMax", "value": "minimax" },
-        { "title": "MiniMax-M2.5", "value": "minimax-m2.5" },
-        { "title": "Qwen3-VL", "value": "qwen3vl" },
-        { "title": "Qwen3-Coder", "value": "qwen3coder" }
+        { "title": "DeepSeek V4 Flash（常规，推荐）", "value": "deepseek-chat" },
+        { "title": "DeepSeek V4 Flash（思考）", "value": "deepseek-reasoner" },
+        { "title": "Qwen3.8-27B", "value": "qwen" },
+        { "title": "Qwen3.8-27B（版本别名）", "value": "qwen3.8-27b" }
       ],
-      "desc": "切换要使用的模型"
+      "desc": "输入 #models 查询当前密钥可用的模型 ID"
+    },
+    {
+      "identifier": "max_tokens",
+      "type": "menu",
+      "title": "最大输出 Token",
+      "defaultValue": "4096",
+      "menuValues": [
+        { "title": "1024", "value": "1024" },
+        { "title": "4096", "value": "4096" },
+        { "title": "8192", "value": "8192" },
+        { "title": "16384", "value": "16384" }
+      ],
+      "desc": "长文或思考模式输出被截断时可调高"
     },
     {
       "identifier": "custom_model_name",
       "type": "text",
       "defaultValue": "",
       "title": "自定义模型名",
-      "desc": "填入后优先使用此模型（覆盖菜单选择）"
+      "desc": "优先使用此 ID。请填写 #models 返回的 id，留空时使用菜单选择。"
     }
   ]
 }
